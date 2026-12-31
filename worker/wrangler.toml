@@ -1,0 +1,38 @@
+# =====================================================================
+# إعدادات الـ Worker — Cloudflare
+# بعد تعديل الملف:  npx wrangler deploy
+# =====================================================================
+
+name = "afmm-worker"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[vars]
+# رابط الواجهة على GitHub Pages (بدون / في النهاية)
+FRONTEND_URL = "https://karameid2026.github.io/ai-facebook-manager"
+
+# رابط هذا الـ Worker بعد النشر (نفس الرابط الذي يظهر بعد wrangler deploy)
+WORKER_URL = "https://afmm-worker.YOUR-SUBDOMAIN.workers.dev"
+
+# معرّف التطبيق من developers.facebook.com  ← القيمة الأولى
+META_APP_ID = "PUT_APP_ID_HERE"
+
+# إصدار Graph API والصلاحيات المطلوبة
+GRAPH_VERSION = "v21.0"
+SCOPES = "pages_show_list,pages_read_engagement,pages_manage_posts,pages_manage_engagement"
+
+# ---------------------------------------------------------------------
+# مخزن المفاتيح (Cloudflare KV)
+# أنشئه مرة واحدة:  npx wrangler kv namespace create AFMM_KV
+# ثم ضع المعرّف الناتج هنا مكان PUT_KV_NAMESPACE_ID_HERE
+# ---------------------------------------------------------------------
+[[kv_namespaces]]
+binding = "AFMM_KV"
+id = "PUT_KV_NAMESPACE_ID_HERE"
+
+# ---------------------------------------------------------------------
+# App Secret ← القيمة الثانية. لا تُكتب في هذا الملف أبدًا.
+# تُحفظ مرة واحدة بالأمر:
+#     npx wrangler secret put META_APP_SECRET
+# ---------------------------------------------------------------------
